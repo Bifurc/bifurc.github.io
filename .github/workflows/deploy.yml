@@ -1,0 +1,67 @@
+name: Deploy
+
+# Builds the site as static files and publishes it to GitHub Pages (https://bifurc.github.io). It runs on every
+# push to main, once a day, and by hand after a release of Bifurc/bifurc is published. Each build reads the newest
+# release from GitHub, so the site's version and older installs' update files follow it with no commit here.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Read the newest release of Bifurc
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Bifurc/bifurc/releases/latest > "$RUNNER_TEMP/latest.json"
+          tag="$(jq -r .tag_name "$RUNNER_TEMP/latest.json")"
+          date="$(jq -r .published_at "$RUNNER_TEMP/latest.json" | cut -c1-10)"
+          printf '{ "version": "%s", "date": "%s", "tag": "%s" }\n' "${tag#v}" "$date" "$tag" > src/lib/release.json
+          cat src/lib/release.json
+          # Installs from before 0.7.1 still ask bifurc.app (which redirects here) for these two files. Engines
+          # 0.6.5 to 0.7.0 trust downloads only under the repository's old name, which GitHub redirects.
+          if gh release download "$tag" --repo Bifurc/bifurc --pattern stable.json --output "$RUNNER_TEMP/stable.json"; then
+            mkdir -p public/updates/v1
+            sed 's#https://github.com/Bifurc/bifurc/#https://github.com/HarshalKudale/bifurc/#g' \
+              "$RUNNER_TEMP/stable.json" > public/updates/v1/stable.json
+          fi
+          gh release download "$tag" --repo Bifurc/bifurc --pattern install.sh --output public/install.sh || true
+      - run: bun install --frozen-lockfile
+      - name: Build
+        env:
+          VITE_CONTACT_FORM_ENDPOINT: ${{ secrets.CONTACT_FORM_ENDPOINT }}
+        run: |
+          bun run build
+          touch dist/client/.nojekyll
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

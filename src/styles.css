@@ -1,0 +1,394 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* The site is dark-first, like the app and every brand asset; `.paper` flips a section to the light palette. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-titlebar: var(--titlebar);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
+  --color-amber: var(--amber);
+  --color-violet: var(--violet);
+  --color-clay: var(--clay);
+  --color-clay-light: var(--clay-light);
+  --color-sun: var(--sun);
+  --color-moss: var(--moss);
+  --color-sea: var(--sea);
+  --color-plum: var(--plum);
+  --color-rose: var(--rose);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Geist", "Segoe UI Variable Display", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Neutral graphite surfaces, off-white text, one blue accent.
+   Sun, moss, sea, plum and rose are the supporting hues: HTTP methods, protocols and feature tiles. */
+:root,
+.ink {
+  --radius: 0.5rem;
+  --background: #0f1012;
+  --foreground: #f2f3f5;
+  --card: #16171a;
+  --card-foreground: #f2f3f5;
+  --popover: #16171a;
+  --popover-foreground: #f2f3f5;
+  --primary: #f2f3f5;
+  --primary-foreground: #0f1012;
+  --secondary: #202226;
+  --secondary-foreground: #f2f3f5;
+  --muted: #1b1c1f;
+  --muted-foreground: #9a9ea6;
+  --accent: #1b1c1f;
+  --accent-foreground: #f2f3f5;
+  --destructive: #e5736d;
+  --destructive-foreground: #0f1012;
+  --border: #2a2c30;
+  --input: #33363b;
+  --ring: #7aa2f7;
+  --surface: #131416;
+  --surface-2: #1b1c1f;
+  --titlebar: #1b1c1f;
+  --clay: #5b8def;
+  --clay-light: #7aa2f7;
+  --sun: #c9bb7a;
+  --moss: #7fbf8f;
+  --sea: #6fb3d2;
+  --plum: #a99bdc;
+  --rose: #e5736d;
+  --success: var(--moss);
+  --warning: var(--sun);
+  --info: var(--sea);
+  --signal: #f2f3f5;
+  --signal-foreground: #0f1012;
+  --amber: var(--sun);
+  --violet: var(--plum);
+  --chart-1: #c7d7fb;
+  --chart-2: #7aa2f7;
+  --chart-3: #5b8def;
+  --chart-4: #2f5fc4;
+  --chart-5: #234a9c;
+  --sidebar: #131416;
+  --sidebar-foreground: #f2f3f5;
+  --sidebar-primary: #f2f3f5;
+  --sidebar-primary-foreground: #1b1c1f;
+  --sidebar-accent: #202226;
+  --sidebar-accent-foreground: #f2f3f5;
+  --sidebar-border: #2a2c30;
+  --sidebar-ring: #7aa2f7;
+  color-scheme: dark;
+}
+
+.paper {
+  --background: #f2f3f5;
+  --foreground: #1b1c1f;
+  --card: #ffffff;
+  --card-foreground: #1b1c1f;
+  --popover: #ffffff;
+  --popover-foreground: #1b1c1f;
+  --primary: #1b1c1f;
+  --primary-foreground: #f2f3f5;
+  --secondary: #e8eaee;
+  --secondary-foreground: #1b1c1f;
+  --muted: #eceef2;
+  --muted-foreground: #5f6470;
+  --accent: #eceef2;
+  --accent-foreground: #1b1c1f;
+  --border: #dcdfe5;
+  --input: #dcdfe5;
+  --surface: #eff1f4;
+  --surface-2: #e8eaee;
+  --titlebar: #eff1f4;
+  --clay: #2f5fc4;
+  --clay-light: #2f5fc4;
+  --sun: #8a7a2a;
+  --moss: #2f7a45;
+  --sea: #2b6f93;
+  --plum: #6a4fb0;
+  --rose: #b8453d;
+  color-scheme: light;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--clay) 45%, transparent);
+    color: var(--foreground);
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+@utility glow-signal {
+  box-shadow: 0 1px 2px color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+@utility panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+@utility app-shadow {
+  box-shadow:
+    0 1px 2px color-mix(in oklab, #000 20%, transparent),
+    0 40px 100px -30px color-mix(in oklab, #000 70%, transparent);
+}
+
+/* Entrance on first paint (the hero). */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: reveal-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Entrance on scroll: <Reveal> adds .is-in when the element enters the viewport. Hidden only once
+   scripts run (html.js), so the page still reads with JavaScript off. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal="scale"] {
+  transform: scale(0.94);
+}
+.js [data-reveal="left"] {
+  transform: translateX(-36px);
+}
+.js [data-reveal="right"] {
+  transform: translateX(36px);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes reveal-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes marquee-x {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes aurora {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5%, 3%, 0) scale(0.95);
+  }
+}
+
+/* The strike that crosses out a retired tool's name in the hero. */
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@utility animate-flow {
+  animation: flow-dash 3s linear infinite;
+}
+
+@utility animate-marquee {
+  animation: marquee-x 40s linear infinite;
+}
+
+@utility animate-caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Markdown tables on a phone: each row becomes a card, each cell labelled with its column name. */
+@media (max-width: 639px) {
+  .md-table table,
+  .md-table tbody,
+  .md-table tr,
+  .md-table td {
+    display: block;
+    width: 100%;
+  }
+  .md-table thead {
+    display: none;
+  }
+  .md-table tr {
+    padding: 0.875rem 1rem;
+  }
+  .md-table td {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+  }
+  .md-table td::before {
+    content: attr(data-label);
+    padding-top: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted-foreground);
+  }
+  /* The first cell names the row: show it as the card's title. */
+  .md-table td:first-child {
+    display: block;
+    padding-bottom: 0.375rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .md-table td:first-child::before {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
