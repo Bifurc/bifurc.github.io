@@ -14,6 +14,16 @@ export type ChangelogRelease = {
 /** Released versions, newest first. */
 export const releases: ChangelogRelease[] = [
   {
+    version: "0.7.2",
+    summary: "A maintenance release: updated dependencies, with no new features.",
+    items: [
+      {
+        title: "Updated dependencies",
+        body: "The libraries behind the tray icon, the local database, TLS, MCP, zip files, checksums and YAML import are on their current versions. On Windows, the tray icon no longer uses extra CPU after you hover over it.",
+      },
+    ],
+  },
+  {
     version: "0.7.1",
     summary: "Free and open source under the AGPL, with no analytics, and everything on GitHub.",
     items: [
