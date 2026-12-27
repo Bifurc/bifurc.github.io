@@ -7,7 +7,6 @@ import {
   ChevronsUpDown,
   CircleCheck,
   Cpu,
-  EyeOff,
   FileText,
   Folder,
   GalleryVerticalEnd,
@@ -83,7 +82,6 @@ const groups: { label: string; items: NavItem[] }[] = [
     label: "Workspace",
     items: [
       { label: "Environments", icon: Asterisk, screen: "environments", count: 2 },
-      { label: "Vaults", icon: EyeOff, count: 1 },
       { label: "Config", icon: Settings2, screen: "workspace" },
       { label: "Audit log", icon: FileText },
     ],

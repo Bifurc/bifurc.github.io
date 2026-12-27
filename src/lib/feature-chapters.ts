@@ -67,7 +67,7 @@ export const featureChapters: FeatureChapter[] = [
     verb: "Keep",
     title: "Plain files, real history",
     intro:
-      "Environments switch every variable at once, secrets stay in an encrypted vault, an audit log records changes to the workspace, and everything you save is a file in a git workspace you can diff, restore and push to your own repo.",
+      "Environments switch every variable at once, an audit log records changes to the workspace, and everything you save is a file in a git workspace you can diff, restore and push to your own repo.",
     color: "var(--clay-light)",
     slugs: ["environment-variables", "git-backed-workspaces"],
   },

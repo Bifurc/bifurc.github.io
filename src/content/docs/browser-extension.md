@@ -76,7 +76,7 @@ The extension catches a page's `fetch`, `XMLHttpRequest`, `EventSource` and `Web
 | Bifurc finds | What happens |
 |---|---|
 | A mock that matches | The page gets the mock's answer. Nothing goes to the network |
-| A proxy rule that matches | Bifurc sends the call to the rule's target, runs the rule's scripts and fills in vault secrets, and the answer streams back to the page. A local server behind a production URL works as it does with the certificate: it gets the request in plain HTTP with the production `Host` |
+| A proxy rule that matches | Bifurc sends the call to the rule's target, runs the rule's scripts, and the answer streams back to the page. A local server behind a production URL works as it does with the certificate: it gets the request in plain HTTP with the production `Host` |
 | Nothing | The browser sends the call itself, with its own cookies, HTTP/2 and streaming, and the extension reports what came back to **Capture** |
 
 Cookies keep working through rules: the extension sends the browser's cookies for the request, and stores what the rule's target sets.
@@ -176,7 +176,7 @@ The bridge is intended for additive actions such as:
 - Communication is localhost-only
 - The extension does not send data to a cloud backend
 - Proxy routing is browser-scoped through browser APIs
-- A page's HTTPS calls are routed through Bifurc by the extension without a certificate. Rules run inside Bifurc, so vault secrets never reach the browser
+- A page's HTTPS calls are routed through Bifurc by the extension without a certificate. Rules run inside Bifurc, so what their scripts add (a signed token, say) never reaches the browser
 - Everything else over HTTPS (page loads, other resources, workers, non-browser clients) still needs the Bifurc CA trusted in the desktop app
 
 ---

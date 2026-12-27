@@ -31,11 +31,11 @@ bifurc mail clear
 
 ## Webhook requests
 
-A **Webhook** request sends an event to your endpoint the way the provider would, signed with a secret from one of your vaults, so your handler's signature check runs for real.
+A **Webhook** request sends an event to your endpoint the way the provider would, signed with a secret from an environment variable, so your handler's signature check runs for real.
 
 1. Open **Requests** and create a **Webhook** request
 2. Pick a sample event (Stripe, GitHub and others), or paste your own payload
-3. Set the URL of your local endpoint, and the vault and secret to sign with
+3. Set the URL of your local endpoint, and the environment variable that holds the signing secret
 4. Send
 
 ### Capture a real webhook
@@ -48,7 +48,7 @@ From a terminal:
 
 ```
 bifurc webhooks listen --name "Stripe checkout" --url http://api.localhost/webhooks/stripe
-bifurc webhooks trigger stripe.checkout.session.completed --to http://api.localhost/webhooks/stripe --vault payments
+bifurc webhooks trigger stripe.checkout.session.completed --to http://api.localhost/webhooks/stripe --secret STRIPE_WEBHOOK_SECRET
 ```
 
 ---

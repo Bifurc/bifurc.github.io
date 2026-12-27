@@ -20,7 +20,7 @@ The table compares Bifurc with Fiddler Classic, the free edition most Windows de
 | Custom `*.localhost` domains | Yes, built-in reverse proxy | No |
 | Saved requests | REST, GraphQL, gRPC and SOAP | Composer for HTTP |
 | WebSocket, SSE, Socket.IO and MCP clients | Yes | No |
-| Environments and encrypted vaults | Yes | No |
+| Environments | Yes | No |
 | Workspaces as files in git | Yes | No |
 | Browser extension with a DevTools panel | Chrome and Firefox | No |
 

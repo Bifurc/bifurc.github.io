@@ -57,7 +57,7 @@ export function Versus() {
             </h2>
             <p className="mt-6 text-pretty text-lg leading-relaxed text-muted-foreground">
               REST, GraphQL, gRPC, WebSocket, SSE, Socket.IO, MCP and SOAP, with flows, scripts,
-              tests, environments, vaults and an audit log. Then the proxy rules, the mocks and the
+              tests, environments and an audit log. Then the proxy rules, the mocks and the
               inbox that an API client never had.
             </p>
             <p className="mt-8 text-sm text-muted-foreground">
