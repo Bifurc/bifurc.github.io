@@ -19,3 +19,10 @@ bun run build    # the static site in dist/client
 ```
 
 The license of Bifurc is the GNU AGPL 3.0; see the app repository.
+
+## Support
+
+If Bifurc helps you, you can buy me a coffee on Ko-fi or sponsor the work on GitHub.
+
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-buy_me_a_coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/codewrath)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/HarshalKudale)
