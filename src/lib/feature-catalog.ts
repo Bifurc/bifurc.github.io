@@ -183,7 +183,7 @@ export const featureCatalog: FeatureCatalogItem[] = [
     description:
       "Send signed webhooks from Stripe, GitHub and other samples, or capture a real one and send it again.",
     detail:
-      "A webhook request sends an event to your local endpoint, signed with a secret from one of your vaults the way the provider signs it, so your signature check runs for real. Start from a sample event for Stripe, GitHub and others, or press Capture: Bifurc opens a temporary Cloudflare tunnel, gives you a public address to paste into the provider, and fills the request from the first webhook that arrives, headers and raw body included.",
+      "A webhook request sends an event to your local endpoint, signed with a secret from an environment variable the way the provider signs it, so your signature check runs for real. Start from a sample event for Stripe, GitHub and others, or press Capture: Bifurc opens a temporary Cloudflare tunnel, gives you a public address to paste into the provider, and fills the request from the first webhook that arrives, headers and raw body included.",
     screen: "requests",
     useCases: [
       "Test your Stripe webhook handler without a real payment.",
@@ -200,7 +200,7 @@ export const featureCatalog: FeatureCatalogItem[] = [
     description:
       "Start, stop and restart your dev servers from the Services screen, and follow their logs live.",
     detail:
-      "Define each dev server once, with its command, folder, port and the vault its secrets come from, and start, stop or restart it from the Services screen or the terminal. Its output streams into a live log you can search or narrow to errors and warnings, and the Logs tab in Capture finds the lines a server printed while it handled a given request. When a port is taken, Free port shows what holds it and stops it.",
+      "Define each dev server once, with its command, folder, port and environment variables, and start, stop or restart it from the Services screen or the terminal. Its output streams into a live log you can search or narrow to errors and warnings, and the Logs tab in Capture finds the lines a server printed while it handled a given request. When a port is taken, Free port shows what holds it and stops it.",
     screen: "services",
     useCases: [
       "Start the API, the worker and the front end with one command.",
@@ -285,29 +285,29 @@ export const featureCatalog: FeatureCatalogItem[] = [
     description:
       "Drive the same engine from a terminal or CI with the bifurc command: same workspace, same verbs, JSON output.",
     detail:
-      "The bifurc command talks to the same engine as the desktop app, and starts one if none is running. Mappings, rules, mocks, requests, health checks and vaults all have the same verbs: list, show, create, update, and the one that runs or enables them. Each result fits on one line, or comes as JSON, and the exit code says what went wrong: a failed test, a usage error, a missing item, the network, or a workspace policy. bifurc curl runs a curl command through the engine, bifurc wait blocks until a service is ready, and bifurc setup finishes the first run without the app, so it fits in a script, a pipeline or an AI agent's hands.",
+      "The bifurc command talks to the same engine as the desktop app, and starts one if none is running. Mappings, rules, mocks, requests and health checks all have the same verbs: list, show, create, update, and the one that runs or enables them. Each result fits on one line, or comes as JSON, and the exit code says what went wrong: a failed test, a usage error, a missing item, the network, or a workspace policy. bifurc curl runs a curl command through the engine, bifurc wait blocks until a service is ready, and bifurc setup finishes the first run without the app, so it fits in a script, a pipeline or an AI agent's hands.",
     screen: "requests",
     useCases: [
       "Send saved requests from CI and fail the build when their tests fail.",
       "Check that every local service is healthy before a test run.",
-      "Start a dev server with secrets from a vault passed in as environment variables.",
+      "Start every dev server the workspace defines and wait until their ports answer.",
     ],
     docSlug: "agents",
   },
   {
     slug: "environment-variables",
     icon: Sliders,
-    title: "Environments & Vaults (beta)",
-    seoTitle: "API environment variables and encrypted secret vaults",
+    title: "Environments",
+    seoTitle: "API environment variables for every environment",
     description:
-      "Reuse variables across requests, mocks and health checks, and keep secrets sealed behind a passphrase.",
+      "Reuse variables across requests, mocks and health checks, and switch them all at once.",
     detail:
-      "Define variables once per environment and use them in requests, mocks, health checks and every protocol tab; built-in randomizers generate IDs, emails or timestamps for test data. Secrets go in a vault that is encrypted with a passphrase only you know, and are referenced like any other variable. From the terminal, a vault can hand its secrets to a command as environment variables. **Beta:** Vaults are in beta: unstable and still under development, and how they store data may change. Local vaults stay on this device only. Keep your own copy of any secret you store.",
+      "Define variables once per environment and use them in requests, mocks, health checks and every protocol tab; built-in randomizers generate IDs, emails or timestamps for test data. Secrets are variables like any other, and the command line masks secret-looking names in what it prints.",
     screen: "environments",
     useCases: [
       "Switch the same requests between local, staging and production.",
       "Generate fresh IDs, emails and timestamps for test data.",
-      "Keep API keys out of saved requests, captured traffic and exports.",
+      "Keep API keys in variables instead of in every saved request.",
     ],
     docSlug: "user-guide",
   },

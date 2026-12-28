@@ -23,7 +23,7 @@ If you are looking for a Postman alternative that is free, needs no account, and
 | Command line for terminals and CI | Yes, the same verbs as the app, with exit codes per failure | Yes, Postman CLI |
 | MCP server for AI agents | Yes, `bifurc --mcp`, with a policy file and approvals | Yes |
 | Pre-request and post-response scripts | Yes | Yes |
-| Secrets | Passphrase-encrypted vaults, masked in captured traffic | Vault and secret variables |
+| Secrets | Environment variables, masked in command-line output, or your own secret manager | Vault and secret variables |
 | Audit log | Yes, of changes to the workspace | On the Enterprise plan |
 | Custom `*.localhost` domains | Yes, built-in reverse proxy | No |
 | Serve a live URL from another place | Yes, a proxy rule sends a URL to your local build or another host | No |
@@ -66,5 +66,5 @@ Every mapping, rule, request, mock and environment you save is a file in a works
 
 1. Install Bifurc from the [download page](/download) and create a workspace.
 2. Bring requests across by pasting the cURL command for each one (Postman's code snippet panel can produce it). Bifurc fills in the method, URL, headers and body.
-3. Recreate your environments as Bifurc environments. Put tokens and keys in a vault rather than a plain variable.
+3. Recreate your environments as Bifurc environments.
 4. Point your browser at Bifurc with the [Bifurc Companion extension](/features/browser-extension-workflows) to start capturing real traffic, and turn any captured call into a saved request or a mock.

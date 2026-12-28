@@ -306,7 +306,7 @@ function AutomateDemo() {
   );
 }
 
-/* Keep: switch environments, keep secrets in a vault, and every change is a commit. */
+/* Keep: switch environments, keep secrets in variables, and every change is a commit. */
 const envs = [
   { name: "Development", baseUrl: "http://api.localhost", color: "text-moss" },
   { name: "Staging", baseUrl: "https://api.staging.acme.dev", color: "text-sun" },
@@ -348,7 +348,7 @@ function KeepDemo() {
               </span>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground">Secrets live in an encrypted vault.</p>
+          <p className="text-xs text-muted-foreground">Secrets are variables, not copies in every request.</p>
         </div>
         <div className="space-y-2.5">
           <p className="text-xs text-muted-foreground">History</p>

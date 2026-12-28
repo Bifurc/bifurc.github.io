@@ -53,7 +53,7 @@ function Home() {
               And everything else your localhost needs.
             </h2>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              Flows that chain requests on a canvas, signed webhooks, encrypted vaults, a health bar
+              Flows that chain requests on a canvas, signed webhooks, a health bar
               for your services, and a workspace you can diff, restore and push to your own repo.
             </p>
           </Reveal>

@@ -133,7 +133,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
                 "Local SMTP mail inbox",
                 "Dev servers with live logs",
                 "Fault injection, record and replay",
-                "Encrypted secret vaults",
                 "Git-backed workspaces with GitHub sync",
                 "CLI and MCP server for AI agents",
               ],

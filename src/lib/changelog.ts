@@ -14,6 +14,20 @@ export type ChangelogRelease = {
 /** Released versions, newest first. */
 export const releases: ChangelogRelease[] = [
   {
+    version: "0.8.0",
+    summary: "Vaults are removed. Anything an older version left in one can still be exported.",
+    items: [
+      {
+        title: "Vaults are removed",
+        body: "Bifurc no longer makes, unseals or reads vaults, and {{vault.SECRET}} is sent as written with a warning. Keep secrets as environment variables, or in your secret manager and run your app through its own command line. {{$jwt}} and webhook signing read their key from an environment variable (JWT_KEY, STRIPE_WEBHOOK_SECRET and the like), and bifurc vault run, jwt mint --key-from-vault and the --vault options are gone.",
+      },
+      {
+        title: "Export what an old vault kept",
+        body: "If an older version left a vault in your workspace, the app tells you once and shows Old vaults in the sidebar. Export a local vault's secrets to a .env file with its passphrase, or a linked vault's source, then delete it. From a terminal: bifurc vault list, bifurc vault export and bifurc vault delete.",
+      },
+    ],
+  },
+  {
     version: "0.7.2",
     summary: "A maintenance release: updated dependencies, with no new features.",
     items: [

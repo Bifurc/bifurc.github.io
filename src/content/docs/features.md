@@ -24,7 +24,6 @@ Bifurc is a local API development toolkit that combines routing, capture, mockin
 | SSE | Open an event stream and search the events as they arrive |
 | Socket.IO | Join a namespace, emit events with acknowledgements, and log chosen events |
 | MCP | Connect to an MCP server over stdio or Streamable HTTP, and call its tools, prompts and resources |
-| Vaults (beta) | Keep secrets out of captured traffic and exports. Unstable and still under development |
 | Environments | Reuse variables and randomizer tokens across workflows |
 | TLS interception | Inspect and modify HTTPS traffic using a trusted local CA |
 | Health checks | Monitor service endpoints from within the workspace |

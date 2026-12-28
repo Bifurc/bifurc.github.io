@@ -19,7 +19,7 @@ Bifurc covers the same ground with a different starting point: it is built aroun
 | Custom `*.localhost` domains | Yes, built-in reverse proxy | No |
 | Saved requests for REST, GraphQL, gRPC, SOAP | Yes | Repeat and Compose for HTTP |
 | WebSocket, SSE, Socket.IO and MCP clients | Yes | No |
-| Environments and encrypted vaults | Yes | No |
+| Environments | Yes | No |
 | Workspaces as files in git | Yes | No |
 | CLI for scripts and CI | Yes | No |
 

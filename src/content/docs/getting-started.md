@@ -58,7 +58,6 @@ The application is organized around a few top-level workflows:
 ### Workspace management
 
 - **Environments** — variables and built-in randomizers
-- **Vaults (beta)** — secrets that are masked in captured traffic. Vaults are unstable and still under development, and a local vault stays on this device only
 - **Health bar** — endpoint monitoring
 - **Config** — workspace settings and GitHub sync
 - **Audit log** — a record of changes made in the workspace

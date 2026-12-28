@@ -147,9 +147,17 @@ You can reference:
 
 Variable syntax uses `{{VARIABLE_NAME}}`, and Bifurc also provides built-in randomizer tokens for common generated values.
 
-Secrets such as API keys belong in a **vault**, which keeps them encrypted and out of the files you sync:
+Secrets such as API keys are variables too. Environments are files in your workspace, so a secret you don't want synced can stay in your secret manager, which runs your app with it through its own command line (`op run`, `doppler run` and the like).
 
-![Keep API keys in an encrypted vault](https://youtu.be/U-qoHE40BWo)
+### Vaults were removed
+
+Bifurc used to keep secrets in vaults. Vaults were removed: nothing makes or unseals one any more, and `{{vault.SECRET}}` is sent as written, with a warning. If an older version left a vault in your workspace, **Old vaults** shows in the sidebar until you delete it:
+
+1. Open **Old vaults** and select the vault
+2. **Export secrets…** asks for its passphrase and writes its secrets to a `.env` file that only you can read. For a vault that pulled from a secret manager, **Export source…** writes where it pulled from; the secrets are still there
+3. Put what you need into environment variables, then **Delete** the vault
+
+From a terminal: `bifurc vault list`, `bifurc vault export <vault> --out keys.env` and `bifurc vault delete <vault>`.
 
 ---
 

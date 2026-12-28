@@ -32,7 +32,7 @@ A request prints one summary line, such as `201 Created · 142ms · 4.2KB json �
 | 3 | The named item was not found |
 | 4 | Network error: refused, DNS, timeout |
 | 5 | No engine could be started or reached |
-| 6 | Needs a person: a sealed vault with no terminal, or a call held for approval |
+| 6 | Needs a person: a passphrase with no terminal to type it on, or a call held for approval |
 | 7 | Blocked by the workspace policy |
 
 Useful commands for agents:

@@ -1,6 +1,6 @@
 # SSE, Socket.IO and MCP Support
 
-Besides REST, GraphQL, SOAP, gRPC and WebSocket, **Requests** can hold three more kinds of connection: server-sent events, Socket.IO and Model Context Protocol (MCP). They are saved in the workspace like any other request, support environment variables and vaults, and can be sent from the `bifurc` command.
+Besides REST, GraphQL, SOAP, gRPC and WebSocket, **Requests** can hold three more kinds of connection: server-sent events, Socket.IO and Model Context Protocol (MCP). They are saved in the workspace like any other request, support environment variables, and can be sent from the `bifurc` command.
 
 Like gRPC and WebSocket, they are opened by the engine directly. They do not pass through the proxies, so mocks and proxy rules do not apply to them.
 

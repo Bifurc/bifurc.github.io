@@ -8,14 +8,14 @@ Bifurc 0.6 adds tools for the parts of local testing that sit around a request: 
 
 The **Services** screen can run your dev servers as well as list what is listening.
 
-1. Open **Services** and add a dev server: its name, command, folder, port, environment variables, and optionally a vault whose secrets it gets as environment variables
+1. Open **Services** and add a dev server: its name, command, folder, port and environment variables
 2. Start, stop or restart it from its row; the state updates live
 3. Open its log to follow the output, search it, or show only errors and warnings
 
 The output of each server is kept in memory, last 5000 lines. In **Capture**, the **Logs** tab of an exchange finds the lines the servers printed while handling that request. **Free port** on a listener shows the process that holds a port and stops it.
 
 ```
-bifurc services define api --cmd "npm run dev" --port 3000 --vault api_keys
+bifurc services define api --cmd "npm run dev" --port 3000 --env PORT=3000
 bifurc services up --all --wait
 bifurc logs api --errors --since 2m
 bifurc port free 3000 --kill
@@ -82,7 +82,7 @@ bifurc contract check
 
 ```
 bifurc jwt decode --from-jar api.localhost
-bifurc jwt mint --key-from-vault auth --claims '{"role":"admin"}' --exp 5m
+bifurc jwt mint --claims '{"role":"admin"}' --exp 5m
 bifurc types "Get order" --lang zod
 bifurc openapi infer --out openapi.yaml
 ```
